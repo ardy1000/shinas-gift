@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Little Universe of Us</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- ============ MUSIC ============
+  Put your music file in the SAME folder as this index.html,
+  then change "music.mp3" below to your file's name (e.g. "my-song.mp3").
+  It starts automatically when she opens the envelope. -->
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+
+<!-- ============ ENVELOPE (shown first) ============ -->
+<div id="gate">
+  <div class="gstars" id="gstars"></div>
+  <div class="tag">For Shina</div>
+  <div class="stage" id="stage">
+    <button class="env" id="env" aria-label="Open the envelope">
+      <span class="eb"></span>
+      <span class="letter">From Ardy, to Shina ♡</span>
+      <span class="ef"></span>
+      <span class="fl"></span>
+      <span class="seal">♡</span>
+    </button>
+  </div>
+  <p class="hint">A little something for you.<br>Tap the envelope to open it.</p>
+  <div class="bloom"></div>
+</div>
+
+<div id="toast">💡 Tip: <span class="desk">drag the scroll bar on the right instead of using the mouse wheel for a smoother stroll.</span><span class="mob">swipe slowly for a smoother stroll.</span></div>
+
+<canvas id="fx"></canvas>
+<div id="vig"></div>
+<div id="rays"></div>
+<div id="jelly"></div>
+<div id="sea"></div>
+<div id="whale"></div>
+<div id="gauge"><i id="gd"></i></div>
+<div id="cur"></div>
+<div id="meter"><b id="m">0 m</b><span id="z">The Surface</span></div>
+<button id="mus" aria-label="Toggle music">♪</button>
+
+<main>
+
+<!-- ============ 00 · THE NIGHT SKY ============ -->
+<section class="s" data-z="The Night Sky">
+ <div class="lights" id="lights0"></div>
+ <div class="stars" id="stars"></div>
+ <div class="moon" data-px=".4"></div>
+ <div class="card" style="margin-top:22vh">
+  <h2 class="rv" style="--i:1">A little something for Shina</h2>
+  <p class="rv" style="--i:2">Before the year comes to an end…</p>
+  <p class="rv" style="--i:3">I wanted to make a small gift for you.<br>Not extravagant and also nothing you have to figure out.</p>
+  <p class="rv" style="--i:4">Just a little gift filled with words I’ve been meaning to say.</p>
+  <p class="rv" style="--i:5">So, shall we take a little flight through the snow?</p>
+  <button class="go rv" style="--i:6" id="dive">ikimashou! ↓</button>
+  <div class="chev rv" style="--i:7">⌄</div>
+ </div>
+</section>
+
+<!-- ============ 01 · FIRST SNOWFALL ============ -->
+<section class="s" data-z="First Snowfall">
+ <div class="card">
+  <div class="tag rv">01 · First snowfall</div>
+  <h2 class="rv" style="--i:1">It started with simple conversations.</h2>
+  <p class="rv" style="--i:2">It’s funny how something as simple as talking can become something you look forward to.</p>
+  <p class="rv" style="--i:3">From very random conversations to little updates about our days, I never really expected these small moments to become memories I’d appreciate this much.</p>
+  <p class="rv" style="--i:4">Somehow, everything led us to this moment.</p>
+ </div>
+</section>
+
+<!-- ============ 02 · MIDNIGHT HOUR ============ -->
+<section class="s" data-z="Midnight Hour">
+ <div class="card">
+  <div class="tag rv">02 · Midnight hour</div>
+  <h2 class="rv" style="--i:1">A few more minutes turned into hours.</h2>
+  <div data-px=".12"><div class="chats rv sc" style="--i:2">
+   <!-- chat bubbles: edit the words, left/top = position -->
+   <div class="b" style="left:2%;top:8px;animation-delay:-1s">Shina sent a Reel.</div>
+   <div class="b" style="right:2%;top:58px;animation-delay:-3s">Hao xiang ni</div>
+   <div class="b" style="left:8%;top:116px;animation-delay:-2s">MWAH.</div>
+   <div class="b" style="right:6%;top:172px;animation-delay:-4s">I miss you</div>
+   <div class="b" style="left:30%;top:226px;animation-delay:-.5s">HAHAHAHA</div>
+
+   <div class="b typing" style="left:58%;top:262px"><s></s><s></s><s></s></div>
+  </div></div>
+  <p class="rv" style="--i:3">Thank you for all those nights when we stayed on Discord, talking about absolutely everything and sometimes absolutely nothing.</p>
+  <p class="rv" style="--i:4">The random laughter, the stories, the quiet moments, and those conversations that somehow made us forget how late it had gotten.</p>
+  <p class="rv" style="--i:5">I think those are some of the little things I’ll always appreciate.</p>
+ </div>
+</section>
+
+<!-- ============ 03 · TWINKLING LIGHTS ============ -->
+<section class="s" data-z="Twinkling Lights">
+ <div class="orbs" id="orbs" data-px=".2"></div>
+
+ <!-- ===== OUR WATCHLIST: these pop up randomly in this section =====
+      Edit / add / remove lines below.  data-k = "anime", "movie" or "more"   data-i = the little emoji -->
+ <ul id="watchlist" hidden>
+  <li data-k="anime" data-i="🌿">The Apothecary Diaries</li>
+  <li data-k="anime" data-i="❄️">Polar Opposites</li>
+  <li data-k="anime" data-i="🕵️">Spy x Family</li>
+  <li data-k="anime" data-i="🌸">The Fragrant Flower Blooms with Dignity</li>
+  <li data-k="anime" data-i="💌">Violet Evergarden</li>
+  <li data-k="movie" data-i="🚀">Project Hail Mary</li>
+  <li data-k="movie" data-i="🥋">Rush Hour</li>
+  <li data-k="more" data-i="✨">…and so many more ♡</li>
+ </ul>
+ <div class="watch" id="watch"></div>
+
+ <div class="card">
+  <div class="tag rv">03 · Twinkling lights</div>
+  <h2 class="rv" style="--i:1">It’s the little things that count.</h2>
+  <p class="rv" style="--i:2">The time we spent together. We do vc call and ig call. The games we played. The anime and movies we watched.</p>
+  <p class="rv" style="--i:3">Maybe none of these moments were particularly extraordinary. They were just conversations, laughter, games, and little pieces of our everyday lives.</p>
+  <p class="rv" style="--i:4">But I think that’s what makes it so much special.</p>
+  <p class="rv" style="--i:5">Thank you for letting me be part of those moments, too.</p>
+ </div>
+</section>
+
+<!-- ============ 04 · CHRISTMAS MAGIC ============ -->
+<section class="s" data-z="Christmas Magic">
+ <div class="lights rv" id="lights"></div>
+ <div class="petals" id="petals"></div>   <!-- falling cherry blossoms -->
+ <div class="card">
+  <div data-px=".1"><div class="sway"><svg class="tree rv sc" viewBox="0 0 120 150" aria-hidden="true">
+   <polygon points="60,18 92,64 28,64" fill="#0f5c4a" stroke="#4fd1c5"/>
+   <polygon points="60,42 100,100 20,100" fill="#127058" stroke="#4fd1c5"/>
+   <polygon points="60,70 108,132 12,132" fill="#168066" stroke="#4fd1c5"/>
+   <rect x="54" y="132" width="12" height="14" fill="#8a5a3a"/>
+   <polygon points="60,2 64,13 76,13 66,20 70,32 60,25 50,32 54,20 44,13 56,13" fill="#f6d27a" class="tstar"/>
+   <circle class="o" cx="52" cy="50" r="3.5" fill="#ff7a8a"/><circle class="o" cx="68" cy="62" r="3.5" fill="#f6d27a" style="animation-delay:.4s"/>
+   <circle class="o" cx="44" cy="84" r="3.5" fill="#8ad8ff" style="animation-delay:.8s"/><circle class="o" cx="72" cy="92" r="3.5" fill="#ff7a8a" style="animation-delay:.2s"/>
+   <circle class="o" cx="54" cy="112" r="3.5" fill="#f6d27a" style="animation-delay:.6s"/><circle class="o" cx="84" cy="118" r="3.5" fill="#8ad8ff" style="animation-delay:1s"/><circle class="o" cx="32" cy="120" r="3.5" fill="#ff7a8a" style="animation-delay:.3s"/>
+  </svg></div></div>
+  <div class="tag rv">04 · Christmas magic</div>
+  <h2 class="rv" style="--i:1">A little Christmas wish.</h2>
+  <p class="rv" style="--i:2">Since Christmas is almost here, I wanted to leave you with a little wish.</p>
+  <p class="rv" style="--i:3">I hope your holidays are filled with warmth, happiness, good food, laughter, and all the little things that make you smile.</p>
+  <p class="rv" style="--i:4">I hope the coming year brings you opportunities, wonderful experiences, and reasons to be proud of yourself.</p>
+<p class="rv" style="--i:5">
+And most importantly, I hope you never forget how much you deserve good things.
+<br><br>
+Quit, don't quit. Noodles, don't noodles.
+<br>
+"You are too concerned about what was and what will be. There is a saying: Yesterday is history, tomorrow is a mystery, but today is a gift. That is why it is called the present."
+<br><br>
+- Master Oogway</p>  
+ </div>
+</section>
+
+<!-- ============ 05 · THE STAR ABOVE ============ -->
+<section class="s" data-z="The Star Above">
+ <div class="hearts" id="hearts"></div>
+ <div class="card">
+  <div class="tag rv">05 · The star above</div>
+  <h2 class="rv" style="--i:1">Before you go…</h2>
+  <p class="rv" style="--i:2">I don’t know exactly what the future holds, and I don’t think we need to figure everything out right now.</p>
+  <p class="rv" style="--i:3">But I do know that I’m grateful our paths crossed.</p>
+  <p class="rv" style="--i:4">Thank you for the months of conversations, the late nights, the laughter, the time you’ve shared with me, and for simply being yourself.</p>
+  <p class="rv" style="--i:5">I hope this little gift reminds you that even the smallest moments can mean something to someone.</p>
+  <h2 class="rv" style="--i:6;margin:30px 0 12px">Merry Christmas Shina!</h2>
+  <p class="rv" style="--i:7;color:var(--gold)">Thank you for existing. Thank you for beeing you. Thank you for beeing my fav person and thank you for being one of the lovely parts of my 2026. </p>
+ </div>
+</section>
+
+<!-- ============ 06 · A LITTLE BOUQUET (3D ASCII flowers, drag to rotate) ============ -->
+<section class="s" data-z="A Little Bouquet">
+ <div class="card">
+  <div class="tag rv">06 · A little bouquet</div>
+  <h2 class="rv" style="--i:1">Something that won’t wilt.</h2>
+  <p class="rv" style="--i:2">Since I can’t hand you flowers, here’s a bunch made out of letters instead. its 3D so you can drag it aroud. My smile reached my ear after I finished this and I hope you liked it. </p>
+  <canvas id="bq" class="rv sc" style="--i:3" aria-label="A 3D bouquet of flowers made of text characters. Drag to rotate."></canvas>
+  <p class="hint rv" style="--i:4">drag to turn it around ✿</p>
+  <button id="env2" class="rv sc" style="--i:8" aria-label="Open the hidden message">✉️</button>
+  <div class="ps" id="ps">P.S. I hope you smiled at least once while exploring this gift i made for you. I made it with a lot of thought, and I hope it makes your Christmas a little more special. Mwah! ♡</div>
+ </div>
+</section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
