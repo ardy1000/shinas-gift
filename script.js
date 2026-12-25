@@ -24,7 +24,7 @@ $('#env').onclick=e=>{
  // timers are set FIRST so nothing below can ever block the site from opening
  setTimeout(enter,3900);                                   // normal: enter after the animation
  setTimeout(()=>{$('#gate').style.display='none';document.body.classList.remove('locked')},7500);   // failsafe: envelope can never stay
- try{if(bgm){bgm.volume=.5;const r=bgm.play();if(r&&r.then)r.then(()=>$('#mus').classList.add('on')).catch(()=>{})}}catch(e){}   // music
+ try{if(bgm){bgm.volume=.07;const r=bgm.play();if(r&&r.then)r.then(()=>$('#mus').classList.add('on')).catch(()=>{})}}catch(e){}   // music
 };
 $('#mus').onclick=()=>{if(bgm.paused){bgm.play();$('#mus').classList.remove('off')}else{bgm.pause();$('#mus').classList.add('off')}};
 $('#dive').onclick=()=>secs[1].scrollIntoView({behavior:'smooth'});
